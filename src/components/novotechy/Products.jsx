@@ -1,6 +1,7 @@
 import { ArrowUpRight, Layers } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import ProductMock from "@/components/novotechy/ProductMock";
+import CrewHubMock from "@/components/novotechy/CrewHubMock";
 
 const products = [
   {
@@ -10,11 +11,27 @@ const products = [
     description:
       "A multi-certification intelligence platform for sourcing and compliance teams. Search 41,454 certified facilities across 134 countries, verify GOTS, OEKO-TEX®, WRAP and LEED records straight from the registries, and get alerted before a supplier's certificate lapses.",
     url: "https://integritythread.com",
+    Mock: ProductMock,
     metrics: [
       { value: "41,454", label: "Certified facilities" },
       { value: "134", label: "Countries covered" },
       { value: "46,358", label: "Certifications tracked" },
       { value: "4", label: "Registries unified" },
+    ],
+  },
+  {
+    name: "Atlas Crew Hub",
+    category: "Cross-platform gaming community platform",
+    tagline: "Find reliable heist crews, car meets and RP squads.",
+    description:
+      "A cross-platform LFG board and tactical companion for GTA Online and FiveM players on PS5, Xbox Series X|S and PC. Filter a live crew feed by platform, activity and region, copy a gamertag or Discord handle, share invite cards straight into Discord, and plan routes on the interactive Leonida map.",
+    url: "https://atlascrewhub.com",
+    Mock: CrewHubMock,
+    metrics: [
+      { value: "3", label: "Platforms supported" },
+      { value: "24/7", label: "Live crew board" },
+      { value: "$4.99", label: "Pro per month" },
+      { value: "12", label: "Live listings" },
     ],
   },
 ];
@@ -81,7 +98,7 @@ export default function Products() {
                 </div>
 
                 <div className="lg:pl-2">
-                  <ProductMock />
+                  <p.Mock />
                 </div>
               </article>
             </Reveal>
