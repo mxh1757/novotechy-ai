@@ -1,0 +1,42 @@
+{
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "welcome_new_signups",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "send_welcome_email": {
+          "call": "send_email",
+          "with": {
+            "template_name": "Welcome",
+            "to": "${ .trigger.email }",
+            "category": "marketing",
+            "description": "Greets a new signup and points them to NovoTechy's services and products.",
+            "variables": {
+              "first_name": "${ .trigger.full_name // \"friend\" }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Send welcome email",
+            "description": "Welcome template to the new user"
+          }
+        }
+      }
+    ]
+  },
+  "name": "Welcome New Signups",
+  "description": "Sends the Welcome email to each user the first time they sign up.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "app_user_auth",
+      "events": [
+        "signup"
+      ]
+    }
+  }
+}
